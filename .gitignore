@@ -143,6 +143,15 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
+# JM下载器 运行时产物
+libs/
+vendor/
+logs/
+config.json
+download_log.txt
+*.spec.bak
+.zcode/
+
 # mkdocs documentation
 /site
 
