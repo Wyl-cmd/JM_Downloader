@@ -40,6 +40,7 @@ class App(ctk.CTk):
         self._manage_window: ctk.CTkToplevel | None = None
 
         self.title(f"{APP_TITLE} v{APP_VERSION}")
+        self._apply_window_icon()
         self.geometry("440x400")
         self.minsize(420, 380)
         self._build_ui()
@@ -56,6 +57,18 @@ class App(ctk.CTk):
             self.after(1500, lambda: self._check_update(manual=False))
 
     # ---------- 界面 ----------
+    def _apply_window_icon(self) -> None:
+        base = getattr(sys, "_MEIPASS", paths.program_dir())
+        icon_path = os.path.join(base, "b.ico")
+        if not os.path.isfile(icon_path):
+            logger.info("未找到窗口图标: %s", icon_path)
+            return
+        try:
+            self.iconbitmap(icon_path)
+            logger.info("窗口图标已设置: %s", icon_path)
+        except Exception:
+            logger.warning("设置窗口图标失败: %s", icon_path, exc_info=True)
+
     def _build_ui(self) -> None:
         top = ctk.CTkFrame(self, fg_color="transparent")
         top.pack(fill="x", padx=10, pady=(8, 0))

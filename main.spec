@@ -14,12 +14,16 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 project_root = os.path.abspath(os.path.dirname(SPEC))
 vendor_dir = os.path.join(project_root, "vendor")
+icon_path = os.path.join(project_root, "b.ico")
 
 datas = []
 if os.path.isdir(vendor_dir):
     for name in os.listdir(vendor_dir):
         if name.lower().startswith("jmcomic-") and name.lower().endswith(".whl"):
             datas.append((os.path.join(vendor_dir, name), "vendor"))
+
+if os.path.exists(icon_path):
+    datas.append((icon_path, "."))
 
 datas += collect_data_files("customtkinter")
 datas += collect_data_files("certifi")
@@ -29,7 +33,7 @@ hiddenimports += collect_submodules("curl_cffi")
 hiddenimports += collect_submodules("Crypto")
 hiddenimports.append("yaml")
 
-icon = ["b.ico"] if os.path.exists(os.path.join(project_root, "b.ico")) else []
+icon = [icon_path] if os.path.exists(icon_path) else []
 
 a = Analysis(
     ["main.py"],
